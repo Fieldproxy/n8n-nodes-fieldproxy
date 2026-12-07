@@ -159,4 +159,5 @@ Fieldproxy support can set this rule up for you.
 
 ## Version history
 
+- **0.1.1**: published from GitHub Actions with npm provenance. Same features as 0.1.0.
 - **0.1.0**: first release. Fieldproxy node with Job > Create, and the Fieldproxy Webhook API credential.
