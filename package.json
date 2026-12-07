@@ -33,7 +33,8 @@
     "test": "n8n-node build && node --test test/*.test.js"
   },
   "files": [
-    "dist"
+    "dist",
+    "!dist/tsconfig.tsbuildinfo"
   ],
   "n8n": {
     "n8nNodesApiVersion": 1,
@@ -57,5 +58,8 @@
   },
   "bugs": {
     "url": "https://github.com/Fieldproxy/n8n-nodes-fieldproxy-ai/issues"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }
