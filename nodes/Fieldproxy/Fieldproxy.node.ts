@@ -1,10 +1,7 @@
 import type {
-	ICredentialsDecrypted,
-	ICredentialTestFunctions,
 	IDataObject,
 	IExecuteFunctions,
 	IHttpRequestOptions,
-	INodeCredentialTestResult,
 	INodeExecutionData,
 	INodeType,
 	INodeTypeDescription,
@@ -49,7 +46,6 @@ export class Fieldproxy implements INodeType {
 			{
 				name: 'fieldproxyWebhookApi',
 				required: true,
-				testedBy: 'fieldproxyWebhookApiTest',
 			},
 		],
 		properties: [
@@ -191,30 +187,6 @@ export class Fieldproxy implements INodeType {
 				],
 			},
 		],
-	};
-
-	methods = {
-		credentialTest: {
-			// A real request would create a job in Fieldproxy, so the test checks the host,
-			// path and key format only. Fieldproxy checks the key when the first job is sent.
-			async fieldproxyWebhookApiTest(
-				this: ICredentialTestFunctions,
-				credential: ICredentialsDecrypted,
-			): Promise<INodeCredentialTestResult> {
-				const data = credential.data ?? {};
-				const settings = validateSettings({ host: data.host, webhookPath: data.webhookPath });
-				const key = String(data.webhookSecret ?? '').trim();
-				const errors = [...settings.errors];
-				if (!key) errors.push('Enter the webhook key.');
-				else if (/\s/.test(key)) errors.push('The webhook key cannot contain spaces.');
-				if (errors.length) return { status: 'Error', message: errors.join(' ') };
-				return {
-					status: 'OK',
-					message:
-						'Host and path look right. Fieldproxy checks the key when the first job is sent.',
-				};
-			},
-		},
 	};
 
 	async execute(this: IExecuteFunctions): Promise<INodeExecutionData[][]> {

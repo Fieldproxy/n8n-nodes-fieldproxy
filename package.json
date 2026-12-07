@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-fieldproxy-ai",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "n8n node for Fieldproxy field service management: send jobs to Fieldproxy for dispatch from any n8n workflow.",
   "license": "MIT",
   "homepage": "https://www.fieldproxy.ai/integrations/n8n",

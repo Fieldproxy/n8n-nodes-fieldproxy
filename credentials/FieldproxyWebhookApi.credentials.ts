@@ -1,4 +1,10 @@
-import type { IAuthenticateGeneric, Icon, ICredentialType, INodeProperties } from 'n8n-workflow';
+import type {
+	IAuthenticateGeneric,
+	Icon,
+	ICredentialTestRequest,
+	ICredentialType,
+	INodeProperties,
+} from 'n8n-workflow';
 
 export class FieldproxyWebhookApi implements ICredentialType {
 	name = 'fieldproxyWebhookApi';
@@ -50,5 +56,26 @@ export class FieldproxyWebhookApi implements ICredentialType {
 				'x-automation-secret': '={{$credentials.webhookSecret}}',
 			},
 		},
+	};
+
+	// Sending a test job would create a real job, so the test checks that the host is a
+	// reachable Fieldproxy server instead. Fieldproxy checks the key on the first job sent.
+	test: ICredentialTestRequest = {
+		request: {
+			baseURL:
+				'={{"https://" + String($credentials.host).trim().toLowerCase().replace(/^https?:\\/\\//, "").replace(/\\/+$/, "")}}',
+			url: '/health',
+			method: 'GET',
+		},
+		rules: [
+			{
+				type: 'responseSuccessBody',
+				properties: {
+					key: 'status',
+					value: 'ok',
+					message: 'This host did not answer like a Fieldproxy server. Check the Host.',
+				},
+			},
+		],
 	};
 }

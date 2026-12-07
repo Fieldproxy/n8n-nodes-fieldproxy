@@ -58,8 +58,6 @@ const node = new Fieldproxy();
 test('description is wired to the credential and its test', () => {
 	assert.equal(node.description.name, 'fieldproxy');
 	assert.equal(node.description.credentials[0].name, 'fieldproxyWebhookApi');
-	assert.equal(node.description.credentials[0].testedBy, 'fieldproxyWebhookApiTest');
-	assert.equal(typeof node.methods.credentialTest.fieldproxyWebhookApiTest, 'function');
 });
 
 test('sends one POST per item and returns the response', async () => {
@@ -174,11 +172,17 @@ test('extra fields are sent', async () => {
 	assert.equal(ctx.calls[0].options.body.site_code, 'B12');
 });
 
-test('credential test checks format only', async () => {
-	const t = node.methods.credentialTest.fieldproxyWebhookApiTest;
-	assert.equal((await t.call({}, { data: CREDS })).status, 'OK');
-	const bad = await t.call({}, { data: { ...CREDS, host: 'example.com', webhookSecret: '' } });
-	assert.equal(bad.status, 'Error');
-	assert.match(bad.message, /fieldproxy\.ai/);
-	assert.match(bad.message, /webhook key/);
+test('credential has a request test against /health', () => {
+	const {
+		FieldproxyWebhookApi,
+	} = require('../dist/credentials/FieldproxyWebhookApi.credentials.js');
+	const cred = new FieldproxyWebhookApi();
+	assert.equal(cred.test.request.url, '/health');
+	assert.equal(cred.test.request.method, 'GET');
+	assert.match(cred.test.request.baseURL, /\$credentials\.host/);
+	assert.equal(cred.test.rules[0].properties.key, 'status');
+	assert.equal(
+		cred.authenticate.properties.headers['x-automation-secret'],
+		'={{$credentials.webhookSecret}}',
+	);
 });

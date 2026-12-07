@@ -80,7 +80,7 @@ The node uses a **Fieldproxy Webhook API** credential. Jobs are received by an a
 | Webhook Path | `/automation/hooks/yourcompany/123` | The path of the receiving rule: `/automation/hooks/<org>/<rule ID>` |
 | Webhook Key | (secret) | The rule's secret key. n8n sends it in the `x-automation-secret` header. |
 
-The credential test in n8n checks that the host and path are in the right format. Sending a real request would create a job, so Fieldproxy checks the key the first time the node runs.
+The credential test in n8n checks that the host is a reachable Fieldproxy server (it calls `https://<host>/health`). Sending a real request would create a job, so Fieldproxy checks the webhook path and key the first time the node runs.
 
 ### Errors
 
@@ -159,5 +159,6 @@ Fieldproxy support can set this rule up for you.
 
 ## Version history
 
+- **0.1.2**: the credential test now calls the Fieldproxy host's health check.
 - **0.1.1**: published from GitHub Actions with npm provenance. Same features as 0.1.0.
 - **0.1.0**: first release. Fieldproxy node with Job > Create, and the Fieldproxy Webhook API credential.
