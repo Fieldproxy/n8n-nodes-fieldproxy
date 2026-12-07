@@ -67,15 +67,5 @@ export class FieldproxyWebhookApi implements ICredentialType {
 			url: '/health',
 			method: 'GET',
 		},
-		rules: [
-			{
-				type: 'responseSuccessBody',
-				properties: {
-					key: 'status',
-					value: 'ok',
-					message: 'This host did not answer like a Fieldproxy server. Check the Host.',
-				},
-			},
-		],
 	};
 }

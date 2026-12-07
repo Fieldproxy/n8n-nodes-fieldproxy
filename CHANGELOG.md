@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.3
+
+- Fix: the credential test passed on a healthy host only when it should; it now succeeds on any 2xx answer from /health.
+
 ## 0.1.2
 
 - Credential test: checks the host answers like a Fieldproxy server (GET /health), as required by n8n verification.

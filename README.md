@@ -159,6 +159,7 @@ Fieldproxy support can set this rule up for you.
 
 ## Version history
 
+- **0.1.3**: fixes the credential test, which reported a healthy host as failing.
 - **0.1.2**: the credential test now calls the Fieldproxy host's health check.
 - **0.1.1**: published from GitHub Actions with npm provenance. Same features as 0.1.0.
 - **0.1.0**: first release. Fieldproxy node with Job > Create, and the Fieldproxy Webhook API credential.

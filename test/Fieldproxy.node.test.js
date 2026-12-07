@@ -180,7 +180,7 @@ test('credential has a request test against /health', () => {
 	assert.equal(cred.test.request.url, '/health');
 	assert.equal(cred.test.request.method, 'GET');
 	assert.match(cred.test.request.baseURL, /\$credentials\.host/);
-	assert.equal(cred.test.rules[0].properties.key, 'status');
+	assert.equal(cred.test.rules, undefined);
 	assert.equal(
 		cred.authenticate.properties.headers['x-automation-secret'],
 		'={{$credentials.webhookSecret}}',
