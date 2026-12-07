@@ -3,11 +3,14 @@ updates:
   - package-ecosystem: 'npm'
     directory: '/'
     schedule:
-      interval: 'weekly'
+      interval: 'monthly'
+    # The n8n node CLI pins the lint and TypeScript toolchain; take only minor and patch updates.
+    ignore:
+      - dependency-name: '*'
+        update-types: ['version-update:semver-major']
     groups:
       minor-and-patch:
         update-types: ['minor', 'patch']
-
   - package-ecosystem: 'github-actions'
     directory: '/'
     schedule:
