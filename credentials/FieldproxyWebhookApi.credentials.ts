@@ -8,7 +8,7 @@ export class FieldproxyWebhookApi implements ICredentialType {
 	icon: Icon = { light: 'file:../icons/fieldproxy.svg', dark: 'file:../icons/fieldproxy.dark.svg' };
 
 	documentationUrl =
-		'https://github.com/Fieldproxy/n8n-nodes-fieldproxy?tab=readme-ov-file#credentials';
+		'https://github.com/Fieldproxy/n8n-nodes-fieldproxy-ai?tab=readme-ov-file#credentials';
 
 	properties: INodeProperties[] = [
 		{

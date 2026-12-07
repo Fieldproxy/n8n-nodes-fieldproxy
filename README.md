@@ -1,4 +1,4 @@
-# n8n-nodes-fieldproxy
+# n8n-nodes-fieldproxy-ai
 
 This is an n8n community node. It lets you send jobs to [Fieldproxy](https://www.fieldproxy.ai) from your n8n workflows.
 
@@ -20,7 +20,7 @@ Fieldproxy is AI field service management software: scheduling, dispatch, a mobi
 
 Follow the [installation guide](https://docs.n8n.io/integrations/community-nodes/installation/) in the n8n community nodes documentation.
 
-In short, on a self-hosted n8n: **Settings > Community Nodes > Install**, enter `n8n-nodes-fieldproxy`, and confirm. The **Fieldproxy** node then shows up in the nodes panel.
+In short, on a self-hosted n8n: **Settings > Community Nodes > Install**, enter `n8n-nodes-fieldproxy-ai`, and confirm. The **Fieldproxy** node then shows up in the nodes panel.
 
 ## Operations
 

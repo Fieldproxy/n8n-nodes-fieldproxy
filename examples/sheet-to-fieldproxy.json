@@ -48,7 +48,7 @@
         "externalId": "=sheet-row-{{ $json.row_number }}"
       },
       "name": "Fieldproxy",
-      "type": "n8n-nodes-fieldproxy.fieldproxy",
+      "type": "n8n-nodes-fieldproxy-ai.fieldproxy",
       "typeVersion": 1,
       "position": [
         240,

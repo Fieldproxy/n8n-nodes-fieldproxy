@@ -36,7 +36,7 @@ function context({ items, params = {}, creds = CREDS, respond, continueOnFail = 
 		getCredentials: async () => creds,
 		getNode: () => ({
 			name: 'Fieldproxy',
-			type: 'n8n-nodes-fieldproxy.fieldproxy',
+			type: 'n8n-nodes-fieldproxy-ai.fieldproxy',
 			typeVersion: 1,
 			parameters: {},
 		}),
