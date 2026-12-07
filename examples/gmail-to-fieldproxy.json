@@ -1,0 +1,73 @@
+{
+  "name": "Service inbox to Fieldproxy",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "simple": false,
+        "filters": {
+          "labelIds": [],
+          "q": "label:service-request"
+        },
+        "options": {}
+      },
+      "name": "New service email",
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "b3f1c2a0-0000-4000-8000-000000000003"
+    },
+    {
+      "parameters": {
+        "resource": "job",
+        "operation": "create",
+        "options": {},
+        "summary": "={{ $json.subject }}",
+        "customerName": "={{ $json.from.value[0].name }}",
+        "customerEmail": "={{ $json.from.value[0].address }}",
+        "description": "={{ $json.text }}",
+        "externalId": "=gmail-{{ $json.id }}"
+      },
+      "name": "Fieldproxy",
+      "type": "n8n-nodes-fieldproxy.fieldproxy",
+      "typeVersion": 1,
+      "position": [
+        240,
+        0
+      ],
+      "id": "b3f1c2a0-0000-4000-8000-000000000002",
+      "credentials": {
+        "fieldproxyWebhookApi": {
+          "id": "",
+          "name": "Fieldproxy Webhook API account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "New service email": {
+      "main": [
+        [
+          {
+            "node": "Fieldproxy",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

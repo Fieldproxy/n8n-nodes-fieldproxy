@@ -1,0 +1,83 @@
+{
+  "name": "Google Sheet rows to Fieldproxy",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "",
+          "mode": "list"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "",
+          "mode": "list"
+        },
+        "event": "rowAdded",
+        "options": {}
+      },
+      "name": "New job row",
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "b3f1c2a0-0000-4000-8000-000000000004"
+    },
+    {
+      "parameters": {
+        "resource": "job",
+        "operation": "create",
+        "options": {},
+        "summary": "={{ $json.Summary }}",
+        "customerName": "={{ $json.Customer }}",
+        "customerPhone": "={{ $json.Phone }}",
+        "address": "={{ $json.Address }}",
+        "description": "={{ $json.Details }}",
+        "priority": "={{ ($json.Priority || '').toLowerCase() }}",
+        "jobType": "={{ $json['Job type'] }}",
+        "preferredDate": "={{ $json['Preferred date'] }}",
+        "externalId": "=sheet-row-{{ $json.row_number }}"
+      },
+      "name": "Fieldproxy",
+      "type": "n8n-nodes-fieldproxy.fieldproxy",
+      "typeVersion": 1,
+      "position": [
+        240,
+        0
+      ],
+      "id": "b3f1c2a0-0000-4000-8000-000000000002",
+      "credentials": {
+        "fieldproxyWebhookApi": {
+          "id": "",
+          "name": "Fieldproxy Webhook API account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "New job row": {
+      "main": [
+        [
+          {
+            "node": "Fieldproxy",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}
