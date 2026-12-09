@@ -38,14 +38,16 @@
         "operation": "create",
         "options": {},
         "summary": "={{ $json.Summary }}",
-        "customerName": "={{ $json.Customer }}",
-        "customerPhone": "={{ $json.Phone }}",
-        "address": "={{ $json.Address }}",
-        "description": "={{ $json.Details }}",
-        "priority": "={{ ($json.Priority || '').toLowerCase() }}",
-        "jobType": "={{ $json['Job type'] }}",
-        "preferredDate": "={{ $json['Preferred date'] }}",
-        "externalId": "=sheet-row-{{ $json.row_number }}"
+        "additionalFields": {
+          "customerName": "={{ $json.Customer }}",
+          "customerPhone": "={{ $json.Phone }}",
+          "address": "={{ $json.Address }}",
+          "description": "={{ $json.Details }}",
+          "priority": "={{ ($json.Priority || '').toLowerCase() }}",
+          "jobType": "={{ $json['Job type'] }}",
+          "preferredDate": "={{ $json['Preferred date'] }}",
+          "externalId": "=sheet-row-{{ $json.row_number }}"
+        }
       },
       "name": "Fieldproxy",
       "type": "n8n-nodes-fieldproxy-ai.fieldproxy",

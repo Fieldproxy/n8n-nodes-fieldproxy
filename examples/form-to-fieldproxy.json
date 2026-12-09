@@ -68,13 +68,15 @@
         "operation": "create",
         "options": {},
         "summary": "={{ $json['What needs fixing?'].split('\\n')[0].slice(0, 80) }}",
-        "customerName": "={{ $json.Name }}",
-        "customerEmail": "={{ $json.Email }}",
-        "customerPhone": "={{ $json.Phone }}",
-        "address": "={{ $json.Address }}",
-        "description": "={{ $json['What needs fixing?'] }}",
-        "priority": "={{ ($json.Urgency || '').toLowerCase() }}",
-        "externalId": "=form-{{ $execution.id }}"
+        "additionalFields": {
+          "customerName": "={{ $json.Name }}",
+          "customerEmail": "={{ $json.Email }}",
+          "customerPhone": "={{ $json.Phone }}",
+          "address": "={{ $json.Address }}",
+          "description": "={{ $json['What needs fixing?'] }}",
+          "priority": "={{ ($json.Urgency || '').toLowerCase() }}",
+          "externalId": "=form-{{ $execution.id }}"
+        }
       },
       "name": "Fieldproxy",
       "type": "n8n-nodes-fieldproxy-ai.fieldproxy",

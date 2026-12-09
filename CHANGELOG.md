@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.4
+
+- Job > Create: Customer Name, Customer Email, Customer Phone, Address, Description, Priority, Job Type, Preferred Date and External ID moved into an Additional Fields collection (requested in n8n verification review). Summary stays at the top level; Options keeps Extra Fields (JSON).
+- The JSON body sent to Fieldproxy is unchanged.
+- Breaking for existing workflows: set those fields again under Additional Fields.
+
 ## 0.1.3
 
 - Fix: the credential test passed on a healthy host only when it should; it now succeeds on any 2xx answer from /health.

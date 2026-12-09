@@ -26,20 +26,20 @@ In short, on a self-hosted n8n: **Settings > Community Nodes > Install**, enter 
 
 **Job**
 
-- **Create**: sends a new job to Fieldproxy. You map these fields from earlier nodes:
+- **Create**: sends a new job to Fieldproxy. Summary is the only field the operation needs. The others are under **Additional Fields** (click **Add Field**), and Extra Fields (JSON) is under **Options**:
 
 | Field | Sent as | Notes |
 | --- | --- | --- |
 | Summary (required) | `summary` | Short title of the job |
-| Customer Name | `customer_name` | |
-| Customer Email | `customer_email` | |
-| Customer Phone | `customer_phone` | |
-| Address | `address` | Where the work happens |
-| Description | `description` | Full details for the technician |
-| Priority | `priority` | `low`, `medium`, `high` or `urgent` |
-| Job Type | `job_type` | Uses the job type names in your Fieldproxy account |
-| Preferred Date | `preferred_date` | When the customer would like the visit |
-| External ID | `external_id` | ID of the record in the source system, used to avoid duplicate jobs |
+| Additional Fields > Customer Name | `customer_name` | |
+| Additional Fields > Customer Email | `customer_email` | |
+| Additional Fields > Customer Phone | `customer_phone` | |
+| Additional Fields > Address | `address` | Where the work happens |
+| Additional Fields > Description | `description` | Full details for the technician |
+| Additional Fields > Priority | `priority` | `low`, `medium`, `high` or `urgent` |
+| Additional Fields > Job Type | `job_type` | Uses the job type names in your Fieldproxy account |
+| Additional Fields > Preferred Date | `preferred_date` | When the customer would like the visit |
+| Additional Fields > External ID | `external_id` | ID of the record in the source system, used to avoid duplicate jobs |
 | Options > Extra Fields (JSON) | top-level keys | Any other fields your Fieldproxy rule maps, for example `{"site_code": "B12"}` |
 
 The node sends one request per input item. The JSON body looks like this:
@@ -99,7 +99,7 @@ Turn on the node's **On Error > Continue** setting to keep the workflow running 
 1. Add a trigger, for example **n8n Form Trigger**, **Gmail Trigger** or **Google Sheets Trigger**.
 2. Add the **Fieldproxy** node and pick **Create job**.
 3. Create a **Fieldproxy Webhook API** credential with the host, path and key from Fieldproxy.
-4. Map the fields: drag values from the trigger's output into Summary, Customer Name, Address and so on.
+4. Map the fields: drag a value into Summary, then use **Additional Fields > Add Field** for Customer Name, Address and the rest.
 5. Run the workflow once with test data. A successful run returns:
 
 ```json
@@ -159,6 +159,7 @@ Fieldproxy support can set this rule up for you.
 
 ## Version history
 
+- **0.1.4**: the optional job fields moved into an **Additional Fields** collection, so only Summary sits at the top level. The JSON sent to Fieldproxy is unchanged. Workflows built on 0.1.3 or earlier need those fields set again under Additional Fields.
 - **0.1.3**: fixes the credential test, which reported a healthy host as failing.
 - **0.1.2**: the credential test now calls the Fieldproxy host's health check.
 - **0.1.1**: published from GitHub Actions with npm provenance. Same features as 0.1.0.

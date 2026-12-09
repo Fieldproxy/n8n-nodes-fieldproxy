@@ -32,10 +32,12 @@
         "operation": "create",
         "options": {},
         "summary": "={{ $json.subject }}",
-        "customerName": "={{ $json.from.value[0].name }}",
-        "customerEmail": "={{ $json.from.value[0].address }}",
-        "description": "={{ $json.text }}",
-        "externalId": "=gmail-{{ $json.id }}"
+        "additionalFields": {
+          "customerName": "={{ $json.from.value[0].name }}",
+          "customerEmail": "={{ $json.from.value[0].address }}",
+          "description": "={{ $json.text }}",
+          "externalId": "=gmail-{{ $json.id }}"
+        }
       },
       "name": "Fieldproxy",
       "type": "n8n-nodes-fieldproxy-ai.fieldproxy",

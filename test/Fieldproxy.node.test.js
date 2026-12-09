@@ -15,13 +15,12 @@ function context({ items, params = {}, creds = CREDS, respond, continueOnFail = 
 		resource: 'job',
 		operation: 'create',
 		summary: 'Boiler not heating',
-		customerName: 'Nathan Smith',
-		customerEmail: '',
-		customerPhone: '',
-		address: '1 Market St',
-		description: '',
-		priority: 'high',
-		externalId: 'FORM-1',
+		additionalFields: {
+			customerName: 'Nathan Smith',
+			address: '1 Market St',
+			priority: 'high',
+			externalId: 'FORM-1',
+		},
 		options: {},
 	};
 	const ctx = {
@@ -58,6 +57,74 @@ const node = new Fieldproxy();
 test('description is wired to the credential and its test', () => {
 	assert.equal(node.description.name, 'fieldproxy');
 	assert.equal(node.description.credentials[0].name, 'fieldproxyWebhookApi');
+});
+
+test('only Summary is a top-level job field; the rest sit in Additional Fields', () => {
+	const top = node.description.properties.map((p) => p.name);
+	assert.deepEqual(top, ['resource', 'operation', 'summary', 'additionalFields', 'options']);
+	const additional = node.description.properties.find((p) => p.name === 'additionalFields');
+	assert.equal(additional.type, 'collection');
+	assert.deepEqual(additional.options.map((o) => o.name).sort(), [
+		'address',
+		'customerEmail',
+		'customerName',
+		'customerPhone',
+		'description',
+		'externalId',
+		'jobType',
+		'preferredDate',
+		'priority',
+	]);
+	const options = node.description.properties.find((p) => p.name === 'options');
+	assert.deepEqual(options.options.map((o) => o.name), ['extraFields']);
+});
+
+test('Additional Fields produce the same payload keys as before', async () => {
+	const ctx = context({
+		items: [{ json: {} }],
+		params: {
+			additionalFields: {
+				customerName: ' Nathan Smith ',
+				customerEmail: 'nathan@example.com',
+				customerPhone: '+1 415 555 0100',
+				address: '1 Market St',
+				description: 'No hot water',
+				priority: 'urgent',
+				jobType: 'Repair',
+				preferredDate: '2026-12-10T09:00:00',
+				externalId: 'FORM-1042',
+			},
+		},
+		respond: () => ({ statusCode: 200, body: {} }),
+	});
+	await node.execute.call(ctx);
+	const body = ctx.calls[0].options.body;
+	const { n8n, ...rest } = body;
+	assert.deepEqual(rest, {
+		source: 'n8n',
+		customer_name: 'Nathan Smith',
+		customer_email: 'nathan@example.com',
+		customer_phone: '+1 415 555 0100',
+		address: '1 Market St',
+		summary: 'Boiler not heating',
+		description: 'No hot water',
+		priority: 'urgent',
+		job_type: 'Repair',
+		preferred_date: '2026-12-10T09:00:00',
+		external_id: 'FORM-1042',
+	});
+	assert.equal(n8n.workflow_id, 'wf1');
+});
+
+test('empty Additional Fields send only the summary', async () => {
+	const ctx = context({
+		items: [{ json: {} }],
+		params: { additionalFields: {} },
+		respond: () => ({ statusCode: 200, body: {} }),
+	});
+	await node.execute.call(ctx);
+	const { n8n, ...rest } = ctx.calls[0].options.body;
+	assert.deepEqual(rest, { source: 'n8n', summary: 'Boiler not heating' });
 });
 
 test('sends one POST per item and returns the response', async () => {
